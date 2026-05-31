@@ -1,0 +1,70 @@
+[gd_scene load_steps=3 format=3 uid="uid://d4c5hm1p6gnki"]
+
+[ext_resource type="Script" uid="uid://bjqjn3n3r8i76" path="res://Scripts/player_tuto.gd" id="1_k5g7q"]
+[ext_resource type="Script" path="res://Scripts/ObjectiveUI.gd" id="2_objective"]
+
+[sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
+albedo_color = Color(1, 0, 0, 1)
+
+[sub_resource type="CapsuleMesh" id="CapsuleMesh_player"]
+material = SubResource("StandardMaterial3D_red")
+height = 1.8
+
+[sub_resource type="CapsuleShape3D" id="CapsuleShape3D_0en4m"]
+height = 1.8
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_k5g7q"]
+content_margin_left = 12.0
+content_margin_top = 6.0
+content_margin_right = 12.0
+content_margin_bottom = 6.0
+bg_color = Color(0, 0, 0, 0.3137255)
+corner_detail = 10
+
+[node name="player_tuto" type="CharacterBody3D" unique_id=62249182]
+script = ExtResource("1_k5g7q")
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2032730115]
+mesh = SubResource("CapsuleMesh_player")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=671959772]
+shape = SubResource("CapsuleShape3D_0en4m")
+debug_color = Color(0.7176471, 0, 0, 1)
+
+[node name="Camera3D" type="Camera3D" parent="." unique_id=1059753583]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.6525972, -0.29695612)
+
+[node name="InteractRay" type="RayCast3D" parent="Camera3D" unique_id=1072776660]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.6525972, 0.29695612)
+target_position = Vector3(0, 0, -3)
+collide_with_areas = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=883985829]
+
+[node name="ObjectiveLabel" type="Label" parent="CanvasLayer"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 220.0
+offset_bottom = 70.0
+theme_override_constants/outline_size = 4
+text = "OBJETIVO:
+Encontrar la llave."
+script = ExtResource("2_objective")
+
+[node name="InteractLabel" type="Label" parent="CanvasLayer" unique_id=1476433913]
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -59.5
+offset_top = -11.5
+offset_right = 59.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/outline_size = 2
+theme_override_styles/normal = SubResource("StyleBoxFlat_k5g7q")
+text = "[E] Abrir puerta"
+horizontal_alignment = 1
+vertical_alignment = 1
