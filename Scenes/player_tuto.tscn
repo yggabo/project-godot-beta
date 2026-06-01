@@ -1,7 +1,7 @@
-[gd_scene load_steps=3 format=3 uid="uid://d4c5hm1p6gnki"]
+[gd_scene format=3 uid="uid://d4c5hm1p6gnki"]
 
 [ext_resource type="Script" uid="uid://bjqjn3n3r8i76" path="res://Scripts/player_tuto.gd" id="1_k5g7q"]
-[ext_resource type="Script" path="res://Scripts/ObjectiveUI.gd" id="2_objective"]
+[ext_resource type="Script" uid="uid://c7orl2vy23nos" path="res://Scripts/ObjectiveUI.gd" id="2_objective"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
 albedo_color = Color(1, 0, 0, 1)
@@ -21,7 +21,7 @@ content_margin_bottom = 6.0
 bg_color = Color(0, 0, 0, 0.3137255)
 corner_detail = 10
 
-[node name="player_tuto" type="CharacterBody3D" unique_id=62249182]
+[node name="player_tuto" type="CharacterBody3D" unique_id=62249182 groups=["player"]]
 script = ExtResource("1_k5g7q")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="." unique_id=2032730115]
@@ -41,14 +41,14 @@ collide_with_areas = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=883985829]
 
-[node name="ObjectiveLabel" type="Label" parent="CanvasLayer"]
+[node name="ObjectiveLabel" type="Label" parent="CanvasLayer" unique_id=1974045646]
 offset_left = 20.0
 offset_top = 20.0
 offset_right = 220.0
 offset_bottom = 70.0
 theme_override_constants/outline_size = 4
 text = "OBJETIVO:
-Encontrar la llave."
+Encontrar la llave"
 script = ExtResource("2_objective")
 
 [node name="InteractLabel" type="Label" parent="CanvasLayer" unique_id=1476433913]
@@ -65,6 +65,48 @@ grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/outline_size = 2
 theme_override_styles/normal = SubResource("StyleBoxFlat_k5g7q")
-text = "[E] Abrir puerta"
+text = "[E] Interactuar"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="DialogueLabel" type="Label" parent="CanvasLayer" unique_id=688916348]
+visible = false
+anchors_preset = 7
+anchor_left = 0.5
+anchor_top = 1.0
+anchor_right = 0.5
+anchor_bottom = 1.0
+offset_left = -300.0
+offset_top = -100.0
+offset_right = 300.0
+offset_bottom = -50.0
+grow_horizontal = 2
+grow_vertical = 0
+theme_override_constants/outline_size = 4
+text = "Mensaje de diálogo"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="BlackFade" type="ColorRect" parent="CanvasLayer" unique_id=951365433]
+visible = false
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+color = Color(0, 0, 0, 0)
+
+[node name="FinalLabel" type="Label" parent="CanvasLayer/BlackFade" unique_id=2090489576]
+modulate = Color(1, 1, 1, 0)
+layout_mode = 0
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -49.5
+offset_top = -11.5
+offset_right = 49.5
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+text = "Fin de la beta"

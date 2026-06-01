@@ -6,12 +6,39 @@ extends CharacterBody3D
 @onready var camera: Camera3D = $Camera3D
 @onready var interact_ray: RayCast3D = $Camera3D/InteractRay
 @onready var interact_label: Label = $CanvasLayer/InteractLabel
+@onready var dialogue_label: Label = $CanvasLayer/DialogueLabel
+@onready var black_fade: ColorRect = $CanvasLayer/BlackFade
+@onready var final_label: Label = $CanvasLayer/BlackFade/FinalLabel
 
 var pitch: float = 0.0
+var dialogue_timer: SceneTreeTimer
 
 func _ready() -> void:
+	add_to_group("player")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
 	interact_label.visible = false
+	dialogue_label.visible = false
+	black_fade.visible = false
+
+func show_dialogue(text_to_show: String) -> void:
+	dialogue_label.text = text_to_show
+	dialogue_label.visible = true
+	
+	if dialogue_timer:
+		dialogue_timer.timeout.disconnect(_on_dialogue_timeout)
+	
+	dialogue_timer = get_tree().create_timer(3.0)
+	dialogue_timer.timeout.connect(_on_dialogue_timeout)
+
+func _on_dialogue_timeout() -> void:
+	dialogue_label.visible = false
+
+func finish_beta() -> void:
+	black_fade.visible = true
+	var tween = create_tween()
+	tween.tween_property(black_fade, "color", Color(0, 0, 0, 1), 2.0)
+	tween.tween_property(final_label, "modulate:a", 1.0, 1.0)
+	tween.finished.connect(func(): Input.mouse_mode = Input.MOUSE_MODE_VISIBLE)
 
 
 

@@ -18,6 +18,9 @@ func _process(delta: float) -> void:
 
 func interact() -> void:
 	if not is_open and not Key.has_key:
+		var player = get_tree().get_first_node_in_group("player")
+		if player:
+			player.show_dialogue("Necesitas una llave.")
 		return
 		
 	is_open = !is_open
