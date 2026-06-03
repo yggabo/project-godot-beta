@@ -1,0 +1,54 @@
+[gd_scene format=3 uid="uid://bxq2wryh8x3kp"]
+
+[ext_resource type="Script" uid="uid://codc1xn5nf2tq" path="res://Scripts/ElectricBox.gd" id="1_electric_box"]
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_interaction"]
+size = Vector3(2, 3, 2)
+
+[node name="ElectricBox" type="Area3D" unique_id=376606236]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
+script = ExtResource("1_electric_box")
+
+[node name="MainBox" type="CSGBox3D" parent="." unique_id=295883421]
+size = Vector3(1.5, 2, 0.8)
+
+[node name="Panel" type="CSGBox3D" parent="MainBox" unique_id=1533246839]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, 0.35)
+size = Vector3(1.2, 1.5, 0.15)
+
+[node name="Handle" type="CSGBox3D" parent="MainBox/Panel" unique_id=184848904]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.3, 0, 0.1)
+size = Vector3(0.3, 0.1, 0.15)
+
+[node name="Bolt1" type="CSGCylinder3D" parent="MainBox" unique_id=1149196316]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, 0.6, 0.41)
+radius = 0.05
+height = 0.05
+
+[node name="Bolt2" type="CSGCylinder3D" parent="MainBox" unique_id=1601423338]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, 0.6, 0.41)
+radius = 0.05
+height = 0.05
+
+[node name="Bolt3" type="CSGCylinder3D" parent="MainBox" unique_id=423338312]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -0.5, -0.6, 0.41)
+radius = 0.05
+height = 0.05
+
+[node name="Bolt4" type="CSGCylinder3D" parent="MainBox" unique_id=1890554734]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.5, -0.6, 0.41)
+radius = 0.05
+height = 0.05
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="." unique_id=1343162500]
+shape = SubResource("BoxShape3D_interaction")
+
+[node name="IndicatorLight" type="OmniLight3D" parent="." unique_id=996098381]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0.8, 0.6)
+light_color = Color(1, 0, 0, 1)
+light_energy = 0.5
+omni_range = 3.0
+
+[node name="AudioStreamPlayer3D" type="AudioStreamPlayer3D" parent="." unique_id=223104072]
+volume_db = 3.0
+max_distance = 20.0

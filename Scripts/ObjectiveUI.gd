@@ -1,5 +1,7 @@
 extends Label
 
+var storm_activated: bool = false
+
 func _process(_delta: float) -> void:
 	if not Key.has_key:
 		text = "OBJETIVO:\nEncontrar la llave"
@@ -11,5 +13,12 @@ func _process(_delta: float) -> void:
 		text = "OBJETIVO:\nDirígete a la caseta del vigilante"
 	elif GlobalProgress.equipment_collected < 3:
 		text = "OBJETIVO:\nRecoge tu equipo de trabajo"
-	else:
+	elif not GlobalProgress.electricity_activated:
 		text = "OBJETIVO:\nActiva la electricidad del mercado"
+	elif not storm_activated:
+		text = "OBJETIVO:\nRealiza la primera ronda de vigilancia"
+	else:
+		text = "OBJETIVO:\nMantén la vigilancia"
+
+func activate_storm_objective() -> void:
+	storm_activated = true

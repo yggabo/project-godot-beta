@@ -44,31 +44,13 @@ height = 0.5
 radius = 1.0
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_0tyd7"]
-size = Vector3(10, 3, 2)
+size = Vector3(20, 3, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_uro2k"]
 size = Vector3(10, 3, 2)
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_4uwrs"]
 size = Vector3(3, 3, 3)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_0d24q"]
-size = Vector3(0.3, 0.3, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_c3kh4"]
-size = Vector3(0.3, 0.3, 0.3)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_od3s7"]
-size = Vector3(0.3, 0.3, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_3pduo"]
-size = Vector3(0.3, 0.3, 0.3)
-
-[sub_resource type="BoxShape3D" id="BoxShape3D_vd6if"]
-size = Vector3(0.3, 0.3, 0.3)
-
-[sub_resource type="BoxMesh" id="BoxMesh_duqfn"]
-size = Vector3(0.3, 0.3, 0.3)
 
 [node name="Main" type="Node3D" unique_id=1791618803]
 
@@ -83,7 +65,7 @@ sky_mode = 1
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.0911574, 39.20156)
 
 [node name="Ground" type="CSGBox3D" parent="." unique_id=1387730957]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.5, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.1200161, -0.6527767, 0.09813881)
 use_collision = true
 size = Vector3(100, 1, 100)
 material = SubResource("StandardMaterial3D_ground")
@@ -149,10 +131,11 @@ mesh = SubResource("CylinderMesh_key")
 shape = SubResource("SphereShape3D_key")
 
 [node name="CallTrigger" type="Area3D" parent="." unique_id=507009677]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 30)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 37.44698)
 script = ExtResource("5_if5pi")
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="CallTrigger" unique_id=1960970326]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.3599825, -3.5393276)
 shape = SubResource("BoxShape3D_0tyd7")
 
 [node name="MarketEntranceTrigger" type="Area3D" parent="." unique_id=973349567]
@@ -199,37 +182,34 @@ script = ExtResource("7_4h4gt")
 shape = SubResource("BoxShape3D_4uwrs")
 
 [node name="Radio" type="Area3D" parent="." unique_id=1261509458]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8, 1.15, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -10.310698, 1.2577691, 3.219676)
 script = ExtResource("8_y4vco")
 item_name = "radio"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Radio" unique_id=1695204357]
-shape = SubResource("BoxShape3D_0d24q")
+shape = SubResource("SphereShape3D_key")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Radio" unique_id=293225149]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0.03381443, 0, 0)
-mesh = SubResource("BoxMesh_c3kh4")
+mesh = SubResource("CylinderMesh_key")
 
 [node name="Linterna" type="Area3D" parent="." unique_id=386099365]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -7.5, 1.15, 7)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.705719, 1.2540815, 3.2267177)
 script = ExtResource("8_y4vco")
 item_name = "linterna"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Linterna" unique_id=1776347089]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.8391314)
-shape = SubResource("BoxShape3D_od3s7")
+shape = SubResource("SphereShape3D_key")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Linterna" unique_id=1709485343]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 0, -1.8508034)
-mesh = SubResource("BoxMesh_3pduo")
+mesh = SubResource("CylinderMesh_key")
 
 [node name="Mapa" type="Area3D" parent="." unique_id=364223157]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -6, 1.15, 5.4037538)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -9.509505, 1.2567528, 3.828209)
 script = ExtResource("8_y4vco")
 item_name = "mapa"
 
 [node name="CollisionShape3D" type="CollisionShape3D" parent="Mapa" unique_id=1145516425]
-shape = SubResource("BoxShape3D_vd6if")
+shape = SubResource("SphereShape3D_key")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mapa" unique_id=558670805]
-mesh = SubResource("BoxMesh_duqfn")
+mesh = SubResource("CylinderMesh_key")

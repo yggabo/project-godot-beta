@@ -14,7 +14,6 @@ func interact() -> void:
 			player.show_dialogue(str(GlobalProgress.equipment_collected) + "/3 objetos recogidos")
 		else:
 			player.show_dialogue("3/3 objetos recogidos\nSupervisor: Bien. Ahora ve a la caja eléctrica y restablece la energía.")
-	hide()
 	queue_free()
 
 func get_interaction_text() -> String:

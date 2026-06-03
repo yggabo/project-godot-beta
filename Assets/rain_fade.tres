@@ -1,0 +1,5 @@
+[gd_resource type="Gradient" format=3 uid="uid://rain_fade_curve"]
+
+[resource]
+offsets = PackedFloat32Array(0.0, 0.2, 0.8, 1.0)
+colors = PackedColorArray(0, 0, 0, 0, 0, 0, 0, 0.5, 0, 0, 0, 0.5, 0, 0, 0, 0)
