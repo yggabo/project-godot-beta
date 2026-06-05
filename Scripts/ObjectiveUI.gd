@@ -17,6 +17,10 @@ func _process(_delta: float) -> void:
 		text = "OBJETIVO:\nActiva la electricidad del mercado"
 	elif not storm_activated:
 		text = "OBJETIVO:\nRealiza la primera ronda de vigilancia"
+	elif GlobalProgress.bodega_lights_off < GlobalProgress.bodegas_total:
+		text = "OBJETIVO:\nApaga las luces de las bodegas\n%d/%d" % [GlobalProgress.bodega_lights_off, GlobalProgress.bodegas_total]
+	elif GlobalProgress.anomaly_light_reactivated and not GlobalProgress.anomaly_target_reached:
+		text = "OBJETIVO:\nInvestiga la luz encendida"
 	else:
 		text = "OBJETIVO:\nMantén la vigilancia"
 
