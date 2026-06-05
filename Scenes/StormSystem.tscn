@@ -1,6 +1,7 @@
-[gd_scene load_steps=5 format=3 uid="uid://cm1e2w4n8x3kp"]
+[gd_scene format=3 uid="uid://cm1e2w4n8x3kp"]
 
-[ext_resource type="Script" uid="uid://bn7g4n3m8x3kp" path="res://Scripts/StormSystem.gd" id="1_storm_system"]
+[ext_resource type="Script" uid="uid://d2q8qly2rkajs" path="res://Scripts/StormSystem.gd" id="1_storm_system"]
+[ext_resource type="AudioStream" uid="uid://chp0pj1wty6xk" path="res://Assets/tunder.mp3" id="2_ugkg4"]
 
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_rain"]
 emission_shape = 3
@@ -19,10 +20,13 @@ albedo_color = Color(0.6, 0.7, 1, 0.4)
 material = SubResource("StandardMaterial3D_rain")
 size = Vector3(0.05, 0.5, 0.05)
 
-[node name="StormSystem" type="Node3D" groups=["storm_system"]]
+[node name="StormSystem" type="Node3D" unique_id=732046151 groups=["storm_system"]]
 script = ExtResource("1_storm_system")
 
-[node name="RainParticles" type="GPUParticles3D" parent="."]
+[node name="AudioThunder" type="AudioStreamPlayer3D" parent="." unique_id=227163635]
+stream = ExtResource("2_ugkg4")
+
+[node name="RainParticles" type="GPUParticles3D" parent="." unique_id=1076584912]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 30, 0)
 emitting = false
 amount = 5000
@@ -30,7 +34,7 @@ lifetime = 2.0
 process_material = SubResource("ParticleProcessMaterial_rain")
 draw_pass_1 = SubResource("BoxMesh_rain")
 
-[node name="LightningLight" type="DirectionalLight3D" parent="."]
+[node name="LightningLight" type="DirectionalLight3D" parent="." unique_id=1266765802]
 transform = Transform3D(1, 0, 0, 0, -0.707107, 0.707107, 0, -0.707107, -0.707107, 0, 20, 0)
 light_color = Color(0.8, 0.9, 1, 1)
 light_energy = 0.0

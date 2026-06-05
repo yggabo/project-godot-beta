@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bxq2wryh8x3kp"]
 
-[ext_resource type="Script" uid="uid://codc1xn5nf2tq" path="res://Scripts/ElectricBox.gd" id="1_electric_box"]
+[ext_resource type="Script" path="res://Scripts/ElectricBox.gd" id="1_electric_box"]
 
 [sub_resource type="BoxShape3D" id="BoxShape3D_interaction"]
 size = Vector3(2, 3, 2)
@@ -8,6 +8,8 @@ size = Vector3(2, 3, 2)
 [node name="ElectricBox" type="Area3D" unique_id=376606236]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 1.5, 0)
 script = ExtResource("1_electric_box")
+collision_layer = 1
+collision_mask = 1
 
 [node name="MainBox" type="CSGBox3D" parent="." unique_id=295883421]
 size = Vector3(1.5, 2, 0.8)

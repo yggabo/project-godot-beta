@@ -1,4 +1,4 @@
-[gd_scene format=3 uid="uid://drqau73va82p7"]
+[gd_scene format=3 uid="uid://d5ttnb387ma2"]
 
 [ext_resource type="PackedScene" uid="uid://d4c5hm1p6gnki" path="res://Scenes/player_tuto.tscn" id="1_f4pp2"]
 [ext_resource type="Script" uid="uid://c2yxal7wk5hbr" path="res://Scripts/Gate.gd" id="3_xhcfd"]
@@ -6,7 +6,11 @@
 [ext_resource type="Script" uid="uid://drdbdbwjt2ani" path="res://Scripts/CallTrigger.gd" id="5_if5pi"]
 [ext_resource type="Script" uid="uid://bpkdpvhw5mly8" path="res://Scripts/MarketEntranceTrigger.gd" id="6_rl0eb"]
 [ext_resource type="Script" uid="uid://b0kck75en70ok" path="res://Scripts/BoothEntranceTrigger.gd" id="7_4h4gt"]
+[ext_resource type="PackedScene" uid="uid://bxq2wryh8x3kp" path="res://Scenes/ElectricBox.tscn" id="8_344ge"]
 [ext_resource type="Script" uid="uid://bcab8tsvruywl" path="res://Scripts/EquipmentItem.gd" id="8_y4vco"]
+[ext_resource type="PackedScene" uid="uid://cm1e2w4n8x3kp" path="res://Scenes/StormSystem.tscn" id="9_ynf5e"]
+
+[sub_resource type="Environment" id="Environment_ynf5e"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_ground"]
 albedo_color = Color(0.4, 0.3, 0.2, 1)
@@ -55,6 +59,7 @@ size = Vector3(3, 3, 3)
 [node name="Main" type="Node3D" unique_id=1791618803]
 
 [node name="WorldEnvironment" type="WorldEnvironment" parent="." unique_id=1460455885]
+environment = SubResource("Environment_ynf5e")
 
 [node name="DirectionalLight3D" type="DirectionalLight3D" parent="." unique_id=1267583321]
 transform = Transform3D(1, 0, 0, 0, -0.00022700429, 1, 0, -1, -0.00022700429, 0, 69.58168, 0)
@@ -213,3 +218,9 @@ shape = SubResource("SphereShape3D_key")
 
 [node name="MeshInstance3D" type="MeshInstance3D" parent="Mapa" unique_id=558670805]
 mesh = SubResource("CylinderMesh_key")
+
+[node name="ElectricBox" parent="." unique_id=376606236 instance=ExtResource("8_344ge")]
+transform = Transform3D(-0.038161114, 0, 0.9992716, 0, 1, 0, -0.9992716, 0, -0.038161114, 20.780645, 0.90715647, -1.7483046)
+
+[node name="StormSystem" parent="." unique_id=2122917336 instance=ExtResource("9_ynf5e")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -13.565319, -0.13584065, -9.282978)

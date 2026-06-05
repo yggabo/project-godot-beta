@@ -5,7 +5,7 @@ extends CharacterBody3D
 
 @onready var camera: Camera3D = $Camera3D
 @onready var interact_ray: RayCast3D = $Camera3D/InteractRay
-@onready var interact_label: Label = $CanvasLayer/InteractLabel
+@onready var player_ui: PlayerUI = $CanvasLayer
 @onready var dialogue_label: Label = $CanvasLayer/DialogueLabel
 @onready var black_fade: ColorRect = $CanvasLayer/BlackFade
 @onready var final_label: Label = $CanvasLayer/BlackFade/FinalLabel
@@ -16,7 +16,7 @@ var dialogue_timer: SceneTreeTimer
 func _ready() -> void:
 	add_to_group("player")
 	Input.mouse_mode = Input.MOUSE_MODE_CAPTURED
-	interact_label.visible = false
+	player_ui.set_interaction_text("")
 	dialogue_label.visible = false
 	black_fade.visible = false
 
@@ -83,7 +83,7 @@ func _physics_process(delta: float) -> void:
 
 	move_and_slide()
 	
-func _process(delta):
+func _process(_delta: float) -> void:
 
 	if interact_ray.is_colliding():
 
@@ -95,18 +95,18 @@ func _process(delta):
 
 		if collider and collider.has_method("interact"):
 
-			interact_label.visible = true
+			var interaction_text: String = "[E] "
 
 			if collider.has_method("get_interaction_text"):
-				interact_label.text = "[E] " + collider.get_interaction_text()
-			else:
-				interact_label.text = "[E] "
+				interaction_text += collider.get_interaction_text()
+
+			player_ui.set_interaction_text(interaction_text)
 
 		else:
-			interact_label.visible = false
+			player_ui.set_interaction_text("")
 
 	else:
-		interact_label.visible = false
+		player_ui.set_interaction_text("")
 
 
 #FUNCIÓN DE INTERACCIÓN

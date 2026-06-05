@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bjqjn3n3r8i76" path="res://Scripts/player_tuto.gd" id="1_k5g7q"]
 [ext_resource type="Script" uid="uid://c7orl2vy23nos" path="res://Scripts/ObjectiveUI.gd" id="2_objective"]
+[ext_resource type="Script" uid="uid://ubybjt37lea0" path="res://Scripts/PlayerUI.gd" id="3_player_ui"]
 
 [sub_resource type="StandardMaterial3D" id="StandardMaterial3D_red"]
 albedo_color = Color(1, 0, 0, 1)
@@ -40,6 +41,7 @@ target_position = Vector3(0, 0, -3)
 collide_with_areas = true
 
 [node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=883985829]
+script = ExtResource("3_player_ui")
 
 [node name="ObjectiveLabel" type="Label" parent="CanvasLayer" unique_id=1974045646]
 offset_left = 20.0

@@ -1,6 +1,5 @@
-extends StaticBody3D
+extends Area3D
 
-@onready var area_3d: Area3D = $Area3D
 @onready var indicator: OmniLight3D = $IndicatorLight
 @onready var audio_player: AudioStreamPlayer3D = $AudioStreamPlayer3D
 
@@ -9,8 +8,8 @@ var is_active: bool = false
 
 func _ready() -> void:
 	add_to_group("interactable")
-	area_3d.body_entered.connect(_on_body_entered)
-	area_3d.body_exited.connect(_on_body_exited)
+	body_entered.connect(_on_body_entered)
+	body_exited.connect(_on_body_exited)
 
 func _on_body_entered(body: Node3D) -> void:
 	if body.is_in_group("player"):
@@ -45,13 +44,21 @@ func activate() -> void:
 	_show_prompt(false)
 	print("Electricidad restaurada")
 
-func _show_prompt(show: bool) -> void:
-	var ui = get_tree().get_first_node_in_group("ui")
-	if ui and ui.has_method("set_interaction_text"):
-		if show and not is_active:
+func _show_prompt(display_prompt: bool) -> void:
+	var ui: Node = get_tree().get_first_node_in_group("ui")
+	if ui == null:
+		return
+	if display_prompt and not is_active:
+		if ui.has_method("show_interaction_text_override"):
+			ui.show_interaction_text_override("[E] Restaurar electricidad")
+		elif ui.has_method("set_interaction_text"):
 			ui.set_interaction_text("[E] Restaurar electricidad")
-		else:
+	else:
+		if ui.has_method("clear_interaction_text_override"):
+			ui.clear_interaction_text_override()
+		elif ui.has_method("set_interaction_text"):
 			ui.set_interaction_text("")
+
 
 func _play_activation_sound() -> void:
 	if audio_player.stream:
